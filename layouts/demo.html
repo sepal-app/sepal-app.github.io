@@ -1,0 +1,27 @@
+{{ define "main" }}
+<div class="prose-page demo">
+    <h1>{{ i18n "demo_title" }}</h1>
+
+    <p>{{ i18n "demo_intro" }}</p>
+
+    <section>
+        <h2>{{ i18n "demo_login_heading" }}</h2>
+        <dl>
+            <dt>{{ i18n "demo_address_label" }}</dt>
+            <dd><code>https://demo.sepal.app</code></dd>
+            <dt>{{ i18n "demo_email_label" }}</dt>
+            <dd><code>demo@sepal.app</code></dd>
+            <dt>{{ i18n "demo_password_label" }}</dt>
+            <dd><code>sepaldemo</code></dd>
+        </dl>
+        <p><a class="btn btn--primary" href="https://demo.sepal.app"
+              data-goatcounter-click="demo-open">{{ i18n "demo_button" }}</a></p>
+    </section>
+
+    <section>
+        <h2>{{ i18n "demo_expect_heading" }}</h2>
+        <p>{{ i18n "demo_expect_text" }}</p>
+        <p>{{ i18n "demo_credit" | safeHTML }}</p>
+    </section>
+</div>
+{{ end }}

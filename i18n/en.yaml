@@ -260,3 +260,38 @@ login_address_button:
 login_address_invalid:
   description: "Error shown when the typed address is not a garden name or a sepal.app address."
   other: "Enter a garden name or a sepal.app address."
+
+# Demo page
+
+demo_title:
+  description: "Heading and browser tab title of the demo garden page."
+  other: "Try the demo garden"
+demo_description:
+  description: "Meta description of the demo garden page."
+  other: "Log in to a shared demo garden and look around Sepal."
+demo_intro:
+  other: "The demo garden is a Sepal garden filled with sample plants, so you can look around before you create an account."
+demo_login_heading:
+  other: "Log in"
+demo_address_label:
+  description: "Label for the web address of the demo garden. The address itself stays as it is."
+  other: "Address"
+demo_email_label:
+  description: "Label for the demo login email. The email itself stays as it is."
+  other: "Email"
+demo_password_label:
+  description: "Label for the demo login password. The password itself stays as it is."
+  other: "Password"
+demo_button:
+  description: "Button that opens the demo garden."
+  other: "Open the demo garden"
+demo_expect_heading:
+  other: "What to expect"
+demo_expect_text:
+  other: "Other visitors use the demo garden at the same time. The garden resets after 20 minutes without use and once a day. It never sends mail. The garden and the people in it are fictional."
+demo_credit:
+  description: "Photo credit. Keep the HTML link and its address as they are."
+  other: "Photos of orchids come from <a href=\"https://belizeorchids.com/\">belizeorchids.com</a>."
+demo_pricing_link:
+  description: "Link below the pricing plans to the demo garden page."
+  other: "Want to look around first? Try the demo garden."

@@ -11,6 +11,42 @@ billing_monthly:
 create_account:
   hash: sha1-3f4f547d73646d774e8f690b36333e8c9572894b
   other: Crear una cuenta
+demo_address_label:
+  hash: sha1-d70f93df5e8f9b55be44fbeee9d203972e3383d4
+  other: Dirección
+demo_button:
+  hash: sha1-5537a6659c87b22bb0e3fa2d7945568f17599c18
+  other: Abrir el jardín de demostración
+demo_credit:
+  hash: sha1-2d353f029a1a3f055378bea57539c2a72d8648a8
+  other: Las fotos de orquídeas provienen de <a href="https://belizeorchids.com/">belizeorchids.com</a>.
+demo_description:
+  hash: sha1-bcdd6c22c663df41b6c06bbbd308bdb17bd58e87
+  other: Inicie sesión en un jardín de demostración compartido y explore Sepal.
+demo_email_label:
+  hash: sha1-84add5b2952787581cb9a8851eef63d1ec75d22b
+  other: Correo electrónico
+demo_expect_heading:
+  hash: sha1-ed98f85183a92ccdb8b63b09b90b3ed2b93dd0ca
+  other: Qué esperar
+demo_expect_text:
+  hash: sha1-ec1fd3d1b5a25a74050fa81d2e6713c806954285
+  other: Otros visitantes usan el jardín de demostración al mismo tiempo. El jardín se restablece después de 20 minutos sin uso y una vez al día. Nunca envía correos. El jardín y las personas que aparecen en él son ficticios.
+demo_intro:
+  hash: sha1-7fd0d4bf990efe6ef303d9b43c27bdb833c26759
+  other: El jardín de demostración es un jardín de Sepal con plantas de ejemplo, para que pueda explorar la aplicación antes de crear una cuenta.
+demo_login_heading:
+  hash: sha1-f7c400ed695f898b8ee9d21664aa17b5bb693828
+  other: Iniciar sesión
+demo_password_label:
+  hash: sha1-8be3c943b1609fffbfc51aad666d0a04adf83c9d
+  other: Contraseña
+demo_pricing_link:
+  hash: sha1-9963f8329a426994fb9f1daa48b0e1fbc6ebbf64
+  other: ¿Quiere explorar primero? Pruebe el jardín de demostración.
+demo_title:
+  hash: sha1-7372f77bb9416610697a3449edbbb74fbfe4823a
+  other: Probar el jardín de demostración
 donation_detail:
   hash: sha1-663619c820e66c0f3cff58d8129ff44a86a9505a
   other: Una parte de cada suscripción respalda la conservación de colecciones vivas y la labor educativa en Belice.
