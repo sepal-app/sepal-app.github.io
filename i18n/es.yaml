@@ -34,7 +34,7 @@ demo_expect_text:
   other: Otros visitantes usan el jardín de demostración al mismo tiempo. El jardín se restablece después de 20 minutos sin uso y una vez al día. Nunca envía correos. El jardín y las personas que aparecen en él son ficticios.
 demo_intro:
   hash: sha1-1b576adc4ea434d10b782a4801cd5b7715b4b7ea
-  other: El jardín de demostración es un jardín completo en Sepal, con ingresos, plantas, ubicaciones, viajes de recolección y fotos, para que pueda explorar la aplicación antes de crear una cuenta.
+  other: El jardín de demostración es un jardín completo en Sepal, con accesiones, plantas, ubicaciones, viajes de recolección y fotos, para que pueda explorar la aplicación antes de crear una cuenta.
 demo_login_heading:
   hash: sha1-f7c400ed695f898b8ee9d21664aa17b5bb693828
   other: Iniciar sesión
