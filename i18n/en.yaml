@@ -270,7 +270,7 @@ demo_description:
   description: "Meta description of the demo garden page."
   other: "Log in to a shared demo garden and look around Sepal."
 demo_intro:
-  other: "The demo garden is a Sepal garden filled with sample plants, so you can look around before you create an account."
+  other: "The demo garden is a complete garden in Sepal, with accessions, plants, locations, collecting trips and photos, so you can look around before you create an account."
 demo_login_heading:
   other: "Log in"
 demo_address_label:
@@ -294,4 +294,4 @@ demo_credit:
   other: "Photos of orchids come from <a href=\"https://belizeorchids.com/\">belizeorchids.com</a>."
 demo_pricing_link:
   description: "Link below the pricing plans to the demo garden page."
-  other: "Want to look around first? Try the demo garden."
+  other: "Try the demo garden before you create an account."

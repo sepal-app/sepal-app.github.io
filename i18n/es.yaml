@@ -33,8 +33,8 @@ demo_expect_text:
   hash: sha1-ec1fd3d1b5a25a74050fa81d2e6713c806954285
   other: Otros visitantes usan el jardín de demostración al mismo tiempo. El jardín se restablece después de 20 minutos sin uso y una vez al día. Nunca envía correos. El jardín y las personas que aparecen en él son ficticios.
 demo_intro:
-  hash: sha1-7fd0d4bf990efe6ef303d9b43c27bdb833c26759
-  other: El jardín de demostración es un jardín de Sepal con plantas de ejemplo, para que pueda explorar la aplicación antes de crear una cuenta.
+  hash: sha1-1b576adc4ea434d10b782a4801cd5b7715b4b7ea
+  other: El jardín de demostración es un jardín completo en Sepal, con ingresos, plantas, ubicaciones, viajes de recolección y fotos, para que pueda explorar la aplicación antes de crear una cuenta.
 demo_login_heading:
   hash: sha1-f7c400ed695f898b8ee9d21664aa17b5bb693828
   other: Iniciar sesión
@@ -42,8 +42,8 @@ demo_password_label:
   hash: sha1-8be3c943b1609fffbfc51aad666d0a04adf83c9d
   other: Contraseña
 demo_pricing_link:
-  hash: sha1-9963f8329a426994fb9f1daa48b0e1fbc6ebbf64
-  other: ¿Quiere explorar primero? Pruebe el jardín de demostración.
+  hash: sha1-80c4ca2ed62cfafa7b59e845f4e99d962ed649af
+  other: Pruebe el jardín de demostración antes de crear una cuenta.
 demo_title:
   hash: sha1-7372f77bb9416610697a3449edbbb74fbfe4823a
   other: Probar el jardín de demostración
