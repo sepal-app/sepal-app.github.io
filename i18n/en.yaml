@@ -71,7 +71,7 @@ hero_title:
   description: "Main headline; also the title when the page is shared."
   other: "Bring order to your plant collections"
 hero_lede:
-  other: "Sepal is a plant collection manager for botanic gardens, arboreta, nurseries and personal collections. Full-featured where it counts, priced for collections that don't need an enterprise system, and open source so your records are never locked in."
+  other: "Sepal is a plant collection manager for botanic gardens, arboreta, nurseries and personal collections. Full-featured where it counts, without enterprise pricing, and open source so your records are never locked in."
 hero_note:
   description: "Small lowercase note under the hero buttons."
   other: "credit card not required for signup · export your data any time"
@@ -148,7 +148,7 @@ donation_detail:
 # Landing page: pricing
 
 pricing_title:
-  other: "Priced for smaller collections"
+  other: "Plans for collections of every size"
 pricing_lede:
   other: "Signup today, credit card not required."
 billing_monthly:
@@ -216,7 +216,7 @@ faq_title:
 faq_compare_question:
   other: "How does Sepal compare to other plant collection management systems?"
 faq_compare_answer:
-  other: "Plant collections management software is generally built for large institutions and priced accordingly. Sepal covers the core of collection management for a lower cost, aimed at smaller gardens and individual collectors who don't need the full feature set. Sepal is also open source, so you can choose to export your records at any time and run your own instance of Sepal."
+  other: "Plant collection management software is generally built for large institutions and priced accordingly. Sepal focuses on the core of collection management, at a price that works for a personal collection or a large garden. Sepal is also open source, so you can export your records at any time and run your own instance."
 faq_import_question:
   other: "Can I bring existing records in?"
 faq_import_answer:
