@@ -239,9 +239,6 @@ open_export_text:
 open_export_title:
   hash: sha1-5dbea20c8653cb63e8149368478f6daa5146170b
   other: Exportar todo, en cualquier momento
-open_eyebrow:
-  hash: sha1-53429897161b13d7ad0740311a113a4e7893fb81
-  other: código abierto
 open_github:
   hash: sha1-7b1ee67c22c414dbe4ad596d5f0c867db1942232
   other: sepal-app/sepal en GitHub

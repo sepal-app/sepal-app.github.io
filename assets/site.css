@@ -71,22 +71,18 @@
   --field: #5E8F62; /* the app's field edge, drawn in the hero's app preview */
   --border-light: #E8EEDC;
   --border-faint: #EEF2E4;
+  --rule: #B9C9A0; /* thin dividers between list items */
 
   /* Dark "open source" section */
   --dark-bg: #1B322D;
-  --dark-surface: #142721;
-  --dark-border: #2F4A42;
-  --dark-border-strong: #6B8C70; /* outlines a button: 3.64:1 on --dark-bg */
-  --dark-text: #E4F0CF; /* 11.46:1 on --dark-bg, 13.16:1 on --dark-surface */
-  --dark-text-muted: #B8CDB5; /* 8.07:1 on --dark-bg, 9.27:1 on --dark-surface */
+  --dark-border: #4D5F5B;
+  --dark-text: #E4F0CF; /* 11.46:1 on --dark-bg */
+  --dark-text-muted: #B8CDB5; /* 8.07:1 on --dark-bg */
 
   /* Signup band, which sits on --brand-tint */
   --signup-text: #2F443C; /* 8.58:1 */
   --signup-note: #34483F; /* 8.06:1 */
   --field-border: #6F8B6A; /* outlines a field: 3.77:1 on --surface */
-
-  /* Incidental */
-  --toggle-track: #ECF1E0;
 
   /* Semantic colours. Adopted from bases/app/src/sepal/app/css/tokens.css in
      the sepal-app/sepal repo, which is the source of truth and checks these
@@ -101,8 +97,10 @@
   /* Layout */
   --gutter: clamp(20px, 4vw, 32px);
   --section-y: clamp(64px, 8vw, 96px);
-  --band-y: clamp(60px, 8vw, 88px);
   --max-w: 1200px;
+  /* Inline padding that keeps a full-width box's content within --max-w. The
+     percentage resolves against the box that uses it. */
+  --page-inline: max(var(--gutter), calc((100% - var(--max-w)) / 2 + var(--gutter)));
 
   /* Type */
   --font-sans: 'Source Sans 3 Variable', ui-sans-serif, system-ui, sans-serif;
@@ -113,7 +111,6 @@
   --radius: 6px;
   --radius-card: 10px;
   --radius-pill: 100px;
-  --shadow-toggle: 0 1px 3px rgba(27, 50, 45, .12);
 }
 
 /* Base -------------------------------------------------------- */
@@ -133,6 +130,11 @@ a {
 /* :not(.btn) keeps the hover colour off buttons, which set their own. */
 a:hover:not(.btn) { color: var(--brand-hover); }
 
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
 /* Skip link. Parked off-screen until focused, then pinned top-left. */
 .skip-link {
   position: absolute;
@@ -142,11 +144,10 @@ a:hover:not(.btn) { color: var(--brand-hover); }
 .skip-link:focus {
   left: 8px;
   top: 8px;
-  z-index: 10;
+  z-index: 30;
   padding: 10px 14px;
   border-radius: var(--radius);
   background: var(--surface);
-  outline: 2px solid var(--brand);
   font: 500 14px/1 var(--font-sans);
 }
 
@@ -160,58 +161,47 @@ a:hover:not(.btn) { color: var(--brand-hover); }
 /* Shared type ------------------------------------------------- */
 
 .h2 {
-  font-size: clamp(28px, 4.2vw, 36px);
+  font-size: clamp(28px, 4.2vw, 38px);
   font-weight: 700;
-  letter-spacing: -.025em;
+  line-height: 1.1;
+  letter-spacing: -.03em;
   margin: 0 0 10px;
 }
 
 .h3 {
-  font-size: 16px;
-  font-weight: 600;
-  margin: 0 0 8px;
-}
-
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: .06em;
-  color: var(--brand);
-  margin: 0 0 24px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  margin: 0 0 6px;
 }
 
 .section__lede {
-  font-size: 17px;
+  font-size: 19px;
+  line-height: 1.55;
   color: var(--text-muted);
-  margin: 0;
-}
-
-.section__lede--intro {
+  margin: 0 0 36px;
   max-width: 60ch;
-  margin-bottom: 44px;
 }
 
 /* Layout ------------------------------------------------------ */
 
-/* Contained section: gutters, capped width, bottom breathing room. */
+/* A full-width section under an ink rule. Its inline padding caps the
+   content at --max-w, so the rule and any fill span the viewport. */
 .section {
-  max-width: var(--max-w);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-  padding-bottom: var(--section-y);
+  padding: var(--section-y) var(--page-inline);
+  border-top: 1.5px solid var(--ink);
 }
 
-/* Same, but with symmetric vertical padding instead of flush top. */
-.section--padded {
-  padding-block: var(--band-y);
+.section--dark {
+  background: var(--dark-bg);
+  color: var(--dark-text);
 }
 
-/* Full-bleed band: background spans the viewport, content is capped. */
-.band { padding-inline: var(--gutter); }
+.section--dark :focus-visible { outline-color: var(--chartreuse); }
 
-.band__inner {
-  max-width: var(--max-w);
-  margin-inline: auto;
+.section--marigold {
+  background: var(--marigold);
+  color: var(--ink);
 }
 
 /* Buttons ----------------------------------------------------- */
@@ -240,22 +230,28 @@ a:hover:not(.btn) { color: var(--brand-hover); }
 }
 
 .btn--on-dark {
-  border: 1px solid var(--dark-border-strong);
-  color: var(--surface);
-  padding: 12px 22px;
-  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-color: var(--dark-text);
+  background: transparent;
+  color: var(--dark-text);
+}
+
+.btn--on-dark:hover {
+  background: var(--chartreuse);
+  color: var(--ink);
+}
+
+.btn--on-dark svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
 }
 
 .btn--sm {
   padding: 7px 14px;
   font-size: 16px;
-}
-
-.btn .icon {
-  height: 16px;
-  width: 16px;
-  vertical-align: center;
-  margin-inline-end: 4px;
 }
 
 /* Header ------------------------------------------------------ */
@@ -766,115 +762,98 @@ a:hover:not(.btn) { color: var(--brand-hover); }
 
 /* Features ---------------------------------------------------- */
 
-.feature-grid {
+.feature-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  padding: 26px;
+@media (max-width: 959px) {
+  .feature-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-.card__text {
-  font-size: 14.5px;
-  line-height: 1.6;
+@media (max-width: 599px) {
+  .feature-list { grid-template-columns: minmax(0, 1fr); }
+}
+
+.feature {
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+
+.feature__text {
+  font-size: 17px;
+  line-height: 1.55;
   color: var(--text-muted);
   margin: 0;
 }
 
 /* Open source ------------------------------------------------- */
 
-.band--dark {
-  background: var(--dark-bg);
-  color: var(--dark-text);
-  padding-block: var(--band-y);
-}
-
-.open-grid {
+.open {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: clamp(36px, 5vw, 72px);
-  align-items: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px;
 }
 
-.eyebrow--on-dark {
-  color: var(--brand-on-dark);
-  letter-spacing: normal;
-  margin-bottom: 20px;
-}
-
-.h2--on-dark {
-  font-size: clamp(28px, 4.4vw, 38px);
-  line-height: 1.12;
-  color: var(--surface);
-  margin-bottom: 18px;
+@media (max-width: 799px) {
+  .open { grid-template-columns: minmax(0, 1fr); }
 }
 
 .open__lede {
-  font-size: 17px;
-  line-height: 1.65;
+  font-size: 19px;
+  line-height: 1.55;
   color: var(--dark-text-muted);
-  margin: 0 0 28px;
-  max-width: 52ch;
+  margin: 0 0 26px;
 }
 
 .open__list {
-  display: grid;
-  gap: 12px;
-}
-
-.open__card {
-  background: var(--dark-surface);
-  border: 1px solid var(--dark-border);
-  border-radius: var(--radius-card);
-  padding: 22px 24px;
-}
-
-.open__card-title {
-  font-size: 15.5px;
-  color: var(--surface);
-}
-
-.open__card-text {
-  font-size: 14.5px;
-  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 17px;
+  line-height: 1.55;
   color: var(--dark-text-muted);
-  margin: 6px 0 0;
 }
 
-/* Donation band ----------------------------------------------- */
-
-.band--donation {
-  border-bottom: 1px solid var(--border);
-  padding-block: clamp(36px, 5vw, 52px);
+.open__list li {
+  padding: 16px 0;
+  border-top: 1px solid var(--dark-border);
 }
 
-.donation {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px 48px;
-  align-items: baseline;
-  justify-content: space-between;
+.open__list li:first-child {
+  padding-top: 0;
+  border-top: 0;
 }
+
+.open__point {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 18px;
+  color: var(--dark-text);
+}
+
+/* Donation ---------------------------------------------------- */
+
+.donation { padding-block: clamp(40px, 5vw, 56px); }
 
 .donation__headline {
-  font-size: clamp(20px, 2.6vw, 26px);
-  font-weight: 600;
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 700;
+  line-height: 1.2;
   letter-spacing: -.02em;
-  margin: 0;
-  max-width: 34ch;
+  margin: 0 0 8px;
+  max-width: 60ch;
 }
 
 .donation__detail {
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--text-muted);
+  font-size: 19px;
+  line-height: 1.55;
   margin: 0;
-  max-width: 46ch;
+  max-width: 60ch;
 }
 
 /* Pricing ----------------------------------------------------- */
@@ -883,144 +862,246 @@ a:hover:not(.btn) { color: var(--brand-hover); }
   display: flex;
   align-items: end;
   justify-content: space-between;
-  gap: 32px;
+  gap: 24px;
   flex-wrap: wrap;
-  margin-bottom: 44px;
+  margin-bottom: 32px;
 }
 
+.pricing__header .section__lede { margin: 0; }
+
 .toggle {
-  display: flex;
-  gap: 4px;
-  padding: 4px;
-  background: var(--toggle-track);
-  border-radius: var(--radius-pill);
+  display: inline-flex;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
 }
 
 .toggle__btn {
-  padding: 8px 16px;
-  border: none;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--text-muted);
-  font-family: inherit;
-  font-size: 13.5px;
-  font-weight: 600;
+  padding: 9px 16px;
+  border: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 16px var(--font-sans);
   cursor: pointer;
 }
 
-.toggle__btn.is-active {
-  background: var(--surface);
-  color: var(--brand);
-  box-shadow: var(--shadow-toggle);
+.toggle__btn:first-child { border-radius: 4.5px 0 0 4.5px; }
+.toggle__btn:last-child { border-radius: 0 4.5px 4.5px 0; }
+.toggle__btn + .toggle__btn { border-left: 1.5px solid var(--ink); }
+
+.toggle__btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
 }
 
-.toggle__hint { opacity: .7; }
+/* Forced colours drop the ink fill, so the pressed button takes the system
+   highlight instead. */
+@media (forced-colors: active) {
+  .toggle__btn[aria-pressed="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}
+
+.toggle__hint { font-weight: 400; }
 
 .plan-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(232px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   align-items: stretch;
 }
 
-/* Used with .card; adds the column layout the tiers need. */
+@media (max-width: 799px) {
+  .plan-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
 .plan {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 18px;
+  padding: 26px 24px;
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
 }
 
+/* The thicker outline keeps the content where the other plans have it. */
 .plan--featured {
-  border: 2px solid var(--brand);
-  position: relative;
+  padding: 24.5px 22.5px;
+  border-width: 3px;
 }
 
 .plan__badge {
   position: absolute;
-  top: -11px;
-  left: 24px;
-  background: var(--brand);
-  color: var(--surface);
-  font-size: 11px;
+  top: -14px;
+  left: 22px;
+  padding: 3px 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-pill);
+  background: var(--chartreuse);
+  color: var(--ink);
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: .04em;
-  padding: 3px 10px;
-  border-radius: var(--radius-pill);
+  text-transform: uppercase;
 }
 
 .plan__name {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-muted);
-  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
 }
 
-.plan--featured .plan__name { color: var(--brand); }
-
 .plan__price {
-  font-size: 38px;
+  font-size: 44px;
   font-weight: 700;
+  line-height: 1.1;
   letter-spacing: -.03em;
-  margin: 0;
+  margin: 4px 0 2px;
 }
 
 .plan__per {
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 500;
-  color: var(--text-dim);
+  letter-spacing: 0;
+  color: var(--text-muted);
 }
 
 .plan__blurb {
-  font-size: 13.5px;
-  color: var(--text-dim);
-  margin: 6px 0 0;
+  font-size: 17px;
+  color: var(--text-muted);
+  margin: 0;
 }
 
 .plan__features {
+  display: grid;
+  gap: 6px;
+  flex: 1;
+  align-content: start;
   margin: 0;
-  padding-left: 18px;
-  font-size: 14px;
-  line-height: 1.9;
-  color: var(--text-soft);
+  padding: 14px 0 0;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+  font-size: 17px;
 }
 
-/* Used with .btn: pins the CTA to the bottom of the card. */
-.plan__cta {
-  margin-top: auto;
-  padding: 11px;
-  font-size: 14px;
+.plan__features li::before {
+  content: '✓';
+  content: '✓' / '';
+  margin-right: 8px;
+  font-weight: 700;
+  color: var(--brand);
 }
 
 .pricing__note {
-  font-size: 14.5px;
+  font-size: 17px;
   color: var(--text-muted);
-  margin: 24px 0 0;
+  margin: 22px 0 0;
 }
 
-/* FAQ --------------------------------------------------------- */
+.pricing__note + .pricing__note { margin-top: 6px; }
+
+.pricing__note a {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+/* Common questions -------------------------------------------- */
 
 .faq {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: clamp(28px, 4vw, 56px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 48px;
 }
 
-.faq__title {
-  font-size: clamp(26px, 4vw, 32px);
-  margin: 0;
+@media (max-width: 799px) {
+  .faq {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
 }
 
-.faq__list {
-  display: grid;
-  gap: 28px;
+.faq__item + .faq__item {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
 }
 
 .faq__answer {
-  font-size: 15px;
-  line-height: 1.65;
+  font-size: 17px;
+  line-height: 1.55;
   color: var(--text-muted);
   margin: 0;
-  max-width: 70ch;
+}
+
+/* Strip ------------------------------------------------------- */
+
+/* Each block draws its own top and left rules and is pulled 1.5px left over
+   its neighbour's edge, so the rules between blocks are single at every
+   column count. The overflow clips the first column's left rule. Real borders
+   rather than gaps over an ink background, so forced colours keep them. */
+.strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  overflow: hidden;
+}
+
+@media (max-width: 959px) {
+  .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 599px) {
+  .strip { grid-template-columns: minmax(0, 1fr); }
+}
+
+.strip__block {
+  display: block;
+  min-height: 140px;
+  margin-left: -1.5px;
+  padding: 24px;
+  border-top: 1.5px solid var(--ink);
+  border-left: 1.5px solid var(--ink);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Inset, so the ring is not clipped at the viewport's edge. */
+.strip__block:focus-visible { outline-offset: -9px; }
+
+.strip__block--docs { background: var(--tint); }
+.strip__block--demo { background: var(--chartreuse); }
+.strip__block--blog { background: var(--marigold); }
+
+.strip__block--changelog {
+  background: var(--dark-bg);
+  color: var(--dark-text);
+}
+
+.strip__block--changelog:focus-visible { outline-color: var(--chartreuse); }
+
+a.strip__block:hover { color: var(--ink); }
+a.strip__block--changelog:hover { color: var(--dark-text); }
+
+.strip__block:hover .strip__title { text-decoration: underline; }
+
+.strip__title {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+
+.strip__title::after {
+  content: ' →';
+  content: ' →' / '';
 }
 
 /* Signup ------------------------------------------------------ */
@@ -1075,62 +1156,66 @@ a:hover:not(.btn) { color: var(--brand-hover); }
 /* Footer ------------------------------------------------------ */
 
 .site-footer {
-  border-top: 1px solid var(--border);
-  padding: 56px var(--gutter) 36px;
+  border-top: 1.5px solid var(--ink);
+  padding: 48px var(--page-inline) 28px;
   background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
 }
 
 .footer-grid {
-  max-width: var(--max-w);
-  margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 40px 32px;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 32px;
 }
 
-.footer__brand { min-width: 220px; }
+@media (max-width: 799px) {
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer__brand { grid-column: 1 / -1; }
+}
 
 .footer__brand-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
+  gap: 9px;
 }
 
 .footer__brand-name {
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 700;
+  letter-spacing: -.03em;
 }
 
 .footer__tagline {
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--text-dim);
-  margin: 0;
-  max-width: 30ch;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin: 8px 0 0;
+  max-width: 32ch;
 }
 
 .footer-col {
   display: grid;
-  gap: 9px;
   align-content: start;
-  font-size: 14px;
 }
 
 .footer-col__title {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text);
-  margin: 0 0 3px;
+  font-weight: 700;
+  margin: 0 0 8px;
 }
 
-.footer-col a { color: var(--text-muted); }
+.footer-col a {
+  padding: 2px 0;
+  color: var(--ink);
+}
+
+.site-footer .footer-col a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
 
 .footer__legal {
-  max-width: var(--max-w);
-  margin: 44px auto 0;
-  padding-top: 22px;
-  border-top: 1px solid var(--border);
-  font-size: 12px;
-  color: var(--text-dim);
+  margin: 12px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  color: var(--text-muted);
 }

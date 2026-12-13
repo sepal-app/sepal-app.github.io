@@ -109,9 +109,6 @@ feature_hosting_text:
 
 # Landing page: open source
 
-open_eyebrow:
-  description: "Small lowercase label above the section heading."
-  other: "open source"
 open_title:
   other: "You can always take your records with you."
 open_lede:
