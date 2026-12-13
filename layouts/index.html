@@ -121,7 +121,7 @@
                            data-href-monthly="https://buy.stripe.com/5kQ28qcGadXR7APeNM1kA05"
                            data-href-annual="https://buy.stripe.com/dRm6oGbC69HB9IX8po1kA03"
                            data-goatcounter-click="plan-personal-monthly"
-                           class="btn btn--outline plan__cta">{{ i18n "plan_personal_cta" }}</a>
+                           class="btn btn--outline">{{ i18n "plan_personal_cta" }}</a>
                     </div>
                     <div class="plan plan--featured">
                         <span class="plan__badge">{{ i18n "plan_badge" }}</span>
@@ -141,7 +141,7 @@
                            data-href-monthly="https://buy.stripe.com/6oU5kCgWqaLF3kz2101kA07"
                            data-href-annual="https://buy.stripe.com/14A14may29HB9IX0WW1kA08"
                            data-goatcounter-click="plan-garden-monthly"
-                           class="btn btn--primary plan__cta">{{ i18n "plan_garden_cta" }}</a>
+                           class="btn btn--primary">{{ i18n "plan_garden_cta" }}</a>
                     </div>
                     <div class="plan">
                         <div>
@@ -161,7 +161,7 @@
                            data-href-monthly="https://buy.stripe.com/6oU5kC7lQbPJ9IX5dc1kA04"
                            data-href-annual="https://buy.stripe.com/00w5kCfSm4nhaN1axw1kA06"
                            data-goatcounter-click="plan-institution-monthly"
-                           class="btn btn--outline plan__cta">{{ i18n "plan_institution_cta" }}</a>
+                           class="btn btn--outline">{{ i18n "plan_institution_cta" }}</a>
                     </div>
                 </div>
                 <p class="pricing__note">{{ i18n "pricing_note" | safeHTML }}</p>
@@ -170,7 +170,7 @@
 
             <section class="section faq">
                 <h2 class="h2">{{ i18n "faq_title" }}</h2>
-                <div class="faq__list">
+                <div>
                     <div class="faq__item">
                         <h3 class="h3">{{ i18n "faq_compare_question" }}</h3>
                         <p class="faq__answer">{{ i18n "faq_compare_answer" }}</p>
@@ -190,12 +190,12 @@
                 </div>
             </section>
 
-            <div class="strip">
+            <nav class="strip" aria-label="{{ i18n "strip_label" }}">
                 <a class="strip__block strip__block--docs" href="/docs/"><span class="strip__title">{{ i18n "strip_docs_title" }}</span>{{ i18n "strip_docs_text" }}</a>
                 <a class="strip__block strip__block--demo" href="{{ "/demo/" | relLangURL }}"><span class="strip__title">{{ i18n "demo_title" }}</span>{{ i18n "strip_demo_text" }}</a>
                 <a class="strip__block strip__block--blog" href="/blog/"><span class="strip__title">{{ i18n "footer_blog" }}</span>{{ i18n "strip_blog_text" }}</a>
                 <a class="strip__block strip__block--changelog" href="/changelog/"><span class="strip__title">{{ i18n "footer_changelog" }}</span>{{ i18n "strip_changelog_text" }}</a>
-            </div>
+            </nav>
 
             <!--
             <section id="signup" class="band signup">

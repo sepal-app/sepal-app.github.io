@@ -1,11 +1,11 @@
 {{ define "main" }}
-<div data-pagefind-body>
+<article data-pagefind-body>
     {{ $kicker := "" }}
     {{ if not .Date.IsZero }}{{ $kicker = printf `<time datetime="%s">%s</time>` (.Date.Format "2006-01-02") (.Date.Format "2 January 2006") | safeHTML }}{{ end }}
     {{ partial "title-band.html" (dict "section" "blog" "title" .Title "lede" .Description "kicker" $kicker) }}
-    <article class="prose-page post">
+    <div class="prose-page post">
         {{ .Content }}
         {{ partial "post-nav.html" . }}
-    </article>
-</div>
+    </div>
+</article>
 {{ end }}

@@ -200,6 +200,9 @@ plan_institution_cta:
 pricing_note:
   other: 'For larger instances, higher limits or help with self-hosting, <a href="mailto:support@sepal.app" data-goatcounter-click="pricing-contact">get in touch</a>.'
 
+strip_label:
+  description: "Names the strip of section links above the landing page footer for screen readers."
+  other: "More from Sepal"
 strip_docs_title:
   description: "Heading or text in the strip of section links above the landing page footer."
   other: "Documentation"

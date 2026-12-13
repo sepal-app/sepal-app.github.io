@@ -99,7 +99,7 @@
   --section-y: clamp(64px, 8vw, 96px);
   --max-w: 1200px;
   /* Inline padding that keeps a full-width box's content within --max-w. The
-     percentage resolves against the box that uses it. */
+     percentage resolves against the containing block's inline size. */
   --page-inline: max(var(--gutter), calc((100% - var(--max-w)) / 2 + var(--gutter)));
 
   /* Type */

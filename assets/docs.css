@@ -289,6 +289,11 @@
   padding: 48px var(--gutter) var(--section-y);
 }
 
+/* The band already sets the content apart, so the first heading under it
+   needs no margin of its own. */
+.title-band + .prose-page > :first-child,
+.title-band + .prose-page > section:first-child > h2:first-child { margin-top: 0; }
+
 .post__meta { margin: 0 0 32px; color: var(--text-dim); font-size: 15px; }
 
 .post-list { margin: 32px 0 0; padding: 0; list-style: none; }
@@ -324,7 +329,7 @@
   --pagefind-ui-primary: var(--text);
   --pagefind-ui-text: var(--text-soft);
   --pagefind-ui-background: var(--surface);
-  --pagefind-ui-border: var(--border);
+  --pagefind-ui-border: var(--field-border);
   --pagefind-ui-border-width: 1px;
   --pagefind-ui-border-radius: var(--radius);
   --pagefind-ui-font: var(--font-sans);
@@ -564,7 +569,7 @@
   flex: 1 1 240px;
   padding: 10px 12px;
   font: inherit;
-  border: 1px solid var(--border);
+  border: 1px solid var(--field-border);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
