@@ -67,6 +67,7 @@
   --surface-alt: #F1F5E8;
   --border: #DCE4CC;
   --border-strong: #CFDABB;
+  --control: #6F8B6A; /* outlines a button: 3.77:1 on --surface */
   --border-light: #E8EEDC;
   --border-faint: #EEF2E4;
 
@@ -235,7 +236,7 @@ a:hover:not(.btn) { color: var(--brand-hover); }
 
 .btn--outline {
   background: var(--surface);
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--control);
   color: var(--text);
 }
 
