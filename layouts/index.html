@@ -16,7 +16,7 @@
         <meta property="og:type" content="website">
         <meta property="og:site_name" content="Sepal">
         <meta property="og:url" content="{{ .Permalink }}">
-        <meta property="og:title" content="{{ i18n "hero_title" }}">
+        <meta property="og:title" content="{{ i18n "hero_title" | plainify }}">
         <meta property="og:description" content="{{ i18n "home_og_description" }}">
         <meta property="og:image" content="https://sepal.app/og-image.png">
         <meta property="og:image:alt" content="{{ i18n "home_og_image_alt" }}">
@@ -39,44 +39,16 @@
             <main id="main">
 
             <section class="hero">
-                <p class="eyebrow">{{ i18n "hero_eyebrow" }}</p>
-                <h1 class="hero__title">
-                    <span class="hero__tagline">
-                        {{ i18n "hero_title" }}
-                    </span>
-                </h1>
-                <p class="hero__lede">{{ i18n "hero_lede" }}</p>
-                <div class="hero__actions">
-                    <a href="#pricing" class="btn btn--primary" data-goatcounter-click="hero-signup">{{ i18n "create_account" }}</a>
-                    <a href="https://github.com/sepal-app/sepal"
-                       class="btn btn--outline"
-                       data-goatcounter-click="hero-github"
-                       data-goatcounter-title="GitHub">
-                        <img class="icon" alt="" src="/icons/github.svg"> GitHub</a>
+                <div>
+                    <h1 class="hero__title">{{ i18n "hero_title" | safeHTML }}</h1>
+                    <p class="hero__lede">{{ i18n "hero_lede" }}</p>
+                    <div class="hero__actions">
+                        <a href="#pricing" class="btn btn--primary" data-goatcounter-click="hero-signup">{{ i18n "create_account" }}</a>
+                        <a href="{{ "/demo/" | relLangURL }}" class="btn btn--outline" data-goatcounter-click="hero-demo">{{ i18n "demo_title" }}</a>
+                    </div>
+                    <p class="hero__note">{{ i18n "hero_note" }}</p>
                 </div>
-                <p class="hero__note">{{ i18n "hero_note" }}</p>
-            </section>
-
-            <section class="section">
-                <div class="devices">
-                    <div class="device device--desktop devices__desktop">
-                        <div class="device__chrome">
-                            <span class="device__dot"></span>
-                            <span class="device__dot"></span>
-                            <span class="device__dot"></span>
-                        </div>
-                        <img src="/screens/accessions-desktop.webp" width="2880" height="1800"
-                             alt="{{ i18n "screen_desktop_alt" }}">
-                    </div>
-                    <div class="device device--tablet devices__tablet">
-                        <img src="/screens/accessions-tablet.webp" width="1668" height="2224"
-                             alt="{{ i18n "screen_tablet_alt" }}">
-                    </div>
-                    <div class="device device--phone devices__phone">
-                        <img src="/screens/accessions-phone.webp" width="780" height="1688"
-                             alt="{{ i18n "screen_phone_alt" }}">
-                    </div>
-                </div>
+                {{ partial "app-preview.html" . }}
             </section>
 
             <section id="features" class="section">

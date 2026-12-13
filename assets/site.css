@@ -68,6 +68,7 @@
   --border: #DCE4CC;
   --border-strong: #CFDABB;
   --control: #6F8B6A; /* outlines a button: 3.77:1 on --surface */
+  --field: #5E8F62; /* the app's field edge, drawn in the hero's app preview */
   --border-light: #E8EEDC;
   --border-faint: #EEF2E4;
 
@@ -112,9 +113,7 @@
   --radius: 6px;
   --radius-card: 10px;
   --radius-pill: 100px;
-  --shadow-mock: 0 24px 60px -30px rgba(27, 50, 45, .28);
   --shadow-toggle: 0 1px 3px rgba(27, 50, 45, .12);
-  --shadow-menu: 0 8px 24px -8px rgba(27, 50, 45, .22);
 }
 
 /* Base -------------------------------------------------------- */
@@ -219,12 +218,13 @@ a:hover:not(.btn) { color: var(--brand-hover); }
 
 .btn {
   display: inline-block;
-  padding: 14px 26px;
-  border: 0;
-  border-radius: var(--radius);
+  padding: 11px 18px;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
   font-family: inherit;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 600;
+  line-height: 1.2;
   text-align: center;
   cursor: pointer;
 }
@@ -236,8 +236,7 @@ a:hover:not(.btn) { color: var(--brand-hover); }
 
 .btn--outline {
   background: var(--surface);
-  border: 1px solid var(--control);
-  color: var(--text);
+  color: var(--ink);
 }
 
 .btn--on-dark {
@@ -247,11 +246,9 @@ a:hover:not(.btn) { color: var(--brand-hover); }
   font-size: 14px;
 }
 
-/* Header CTA: inherits the nav's lighter weight, so it is not --primary alone. */
 .btn--sm {
-  padding: 9px 16px;
-  font-size: 14px;
-  font-weight: 500;
+  padding: 7px 14px;
+  font-size: 16px;
 }
 
 .btn .icon {
@@ -267,10 +264,10 @@ a:hover:not(.btn) { color: var(--brand-hover); }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 12px 24px;
   flex-wrap: wrap;
   padding: 16px var(--gutter);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1.5px solid var(--ink);
   position: sticky;
   top: 0;
   background: rgba(247, 249, 241, .9);
@@ -281,11 +278,8 @@ a:hover:not(.btn) { color: var(--brand-hover); }
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
-}
-
-.brand {
-  color: var(--text);
+  gap: 9px;
+  color: var(--ink);
 }
 
 .brand__mark {
@@ -301,39 +295,55 @@ a:hover:not(.btn) { color: var(--brand-hover); }
 }
 
 .brand__name {
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 700;
-  letter-spacing: -.02em;
+  letter-spacing: -.03em;
 }
 
 .site-nav {
   display: flex;
   align-items: center;
-  gap: clamp(14px, 2.4vw, 26px);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text-nav);
+  gap: 8px 18px;
+  font-size: 17px;
   flex-wrap: wrap;
   justify-content: flex-end;
 }
 
-.site-nav a:not(.btn) { color: var(--text-nav); }
-
-/* The GitHub mark in the header, inlined so it takes the nav colour. */
-
-.site-nav__icon {
-  display: flex;
-  align-items: center;
-  padding: 4px;
+/* On a narrow screen the nav's items join the header's own row, so the
+   links sit beside the brand and the header wraps to two rows, not three. */
+@media (max-width: 900px) {
+  .site-header { justify-content: flex-end; gap: 8px 12px; }
+  .site-header .brand { margin-right: auto; }
+  .site-nav { display: contents; font-size: 15px; }
+  .site-nav .btn--sm { padding: 6px 12px; font-size: 15px; }
 }
+
+.site-nav a:not(.btn) { color: var(--ink); }
+
+.site-nav > a:not(.btn, .site-nav__icon):hover { text-decoration: underline; }
+
+/* The GitHub mark and the language menu's globe: icons in a 36px target,
+   named by the mark's <title> and the summary's aria-label. */
+
+.site-nav__icon,
+.lang-menu__button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  color: var(--ink);
+}
+
+.site-nav__icon:hover,
+.lang-menu__button:hover,
+.lang-menu[open] .lang-menu__button { background: var(--tint); }
 
 .site-nav__icon svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   fill: currentColor;
 }
-
-.site-nav .site-nav__icon:hover { color: var(--brand-hover); }
 
 /* Language menu. A <details> whose summary is the globe button. */
 
@@ -342,25 +352,17 @@ a:hover:not(.btn) { color: var(--brand-hover); }
 }
 
 .lang-menu__button {
-  display: flex;
-  align-items: center;
-  padding: 4px;
-  border-radius: var(--radius);
-  color: var(--text-nav);
   list-style: none;
   cursor: pointer;
 }
 
 .lang-menu__button::-webkit-details-marker { display: none; }
 
-.lang-menu__button:hover,
-.lang-menu[open] .lang-menu__button { color: var(--brand-hover); }
-
 .lang-menu__icon { display: flex; }
 
 .lang-menu__icon svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
 }
 
 .lang-menu__list {
@@ -368,30 +370,27 @@ a:hover:not(.btn) { color: var(--brand-hover); }
   top: calc(100% + 8px);
   right: 0;
   z-index: 20;
-  min-width: 160px;
+  min-width: 170px;
   margin: 0;
   padding: 4px 0;
   list-style: none;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-menu);
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
 }
 
 .lang-menu__item {
   position: relative;
   display: block;
   padding: 8px 14px 8px 36px;
+  font-size: 16px;
   white-space: nowrap;
 }
 
-.site-nav a.lang-menu__item:hover {
-  background: var(--surface-alt);
-  color: var(--text);
-}
+.site-nav a.lang-menu__item:hover { background: var(--tint); }
 
 .lang-menu__item--current {
-  color: var(--text);
+  color: var(--ink);
   font-weight: 600;
 }
 
@@ -445,182 +444,308 @@ a:hover:not(.btn) { color: var(--brand-hover); }
 /* Hero -------------------------------------------------------- */
 
 .hero {
-  max-width: 900px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 48px;
+  align-items: center;
+  max-width: var(--max-w);
   margin: 0 auto;
-  padding: clamp(56px, 8vw, 88px) var(--gutter) 56px;
-  text-align: center;
+  padding: clamp(48px, 7vw, 72px) var(--gutter);
+}
+
+@media (max-width: 959px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
 }
 
 .hero__title {
-  font-size: clamp(38px, 7vw, 69px);
-  line-height: 1.05;
+  font-size: clamp(38px, 5vw, 54px);
+  line-height: 1;
   letter-spacing: -.035em;
   font-weight: 700;
-  margin: 0;
+  margin: 0 0 20px;
   text-wrap: balance;
 }
 
+.hero__title em {
+  font-family: var(--font-serif);
+  font-weight: 500;
+}
+
 .hero__lede {
-  font-size: 19px;
-  line-height: 1.6;
-  color: var(--text-soft);
-  margin: 24px auto 0;
-  max-width: 60ch;
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin: 0 0 26px;
+  max-width: 44ch;
   text-wrap: pretty;
 }
 
 .hero__actions {
   display: flex;
-  gap: 12px;
-  justify-content: center;
+  gap: 10px;
   flex-wrap: wrap;
-  margin-top: 36px;
+  margin-bottom: 14px;
 }
 
 .hero__note {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-dim);
-  margin: 20px 0 0;
+  font-size: 15px;
+  color: var(--text-muted);
+  margin: 0;
 }
 
-/* Device frames ----------------------------------------------- */
+/* App preview ------------------------------------------------- */
 
-/* Three real captures of the accessions list, at widths that straddle the
-   app's own breakpoints, framed so the reader can tell at a glance which is
-   which. The frames are abstract on purpose: enough to read as a window, a
-   tablet and a phone, and no more, so they never compete with the screenshot.
+/* The app's accessions list, with the sizes and colours of the app's
+   components.css. It is drawn for a window 740px wide and scaled to fit the
+   frame: --u is one of the app's pixels. */
 
-   Drawn in CSS rather than baked into the images, so a radius can change
-   without re-running the capture in the sepal repo. */
-
-.devices {
-  position: relative;
-}
-
-.devices img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.devices__desktop { width: 76%; }
-
-/* Both portrait devices stand on the desktop's baseline and overlap what is
-   behind them, left to right by decreasing size. */
-.devices__tablet,
-.devices__phone {
-  position: absolute;
-  bottom: 0;
-}
-
-.devices__tablet { right: 8%; width: 28%; }
-.devices__phone  { right: 0;  width: 15%; }
-
-/* Desktop: a browser window. A title bar and three dots is the whole idea. */
-.device--desktop {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
+.app-preview {
+  container-type: inline-size;
   overflow: hidden;
-  box-shadow: var(--shadow-mock);
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  background: var(--surface);
 }
 
-.device__chrome {
+.app-preview__screen {
+  --u: calc(100cqw / 740);
+  display: flex;
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.app-preview svg {
+  display: block;
+  width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
+  flex: none;
+}
+
+.app-preview__rail {
+  display: flex;
+  flex-direction: column;
+  gap: calc(3 * var(--u));
+  flex: none;
+  width: calc(64 * var(--u));
+  padding: calc(12 * var(--u)) calc(8 * var(--u));
+  background: var(--surface-alt);
+  border-right: 1px solid var(--border);
+}
+
+.app-preview__nav {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 9px 12px;
-  background: var(--surface-alt);
+  justify-content: center;
+  height: calc(34 * var(--u));
+  border-radius: calc(7 * var(--u));
+  color: var(--text-nav);
+}
+
+.app-preview__nav svg {
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+}
+
+.app-preview__nav--current {
+  background: var(--brand-tint);
+  color: var(--brand);
+}
+
+.app-preview__nav--end { margin-top: auto; }
+
+.app-preview__main {
+  flex: 1;
+  min-width: 0;
+  background: var(--surface);
+}
+
+.app-preview__topbar,
+.app-preview__toolbar {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
   border-bottom: 1px solid var(--border-light);
 }
 
-.device__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--border-strong);
+.app-preview__topbar { padding: calc(9 * var(--u)) calc(14 * var(--u)); }
+.app-preview__toolbar { padding: calc(8 * var(--u)) calc(14 * var(--u)); }
+
+.app-preview__toggle {
+  display: grid;
+  place-items: center;
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+  color: var(--text-dim);
 }
 
-/* Tablet and phone: a bezel rather than a window. The frame is the padding,
-   so the screen inside needs its own smaller radius to sit in it.
-
-   These set no `position`. The layout classes above own it, and both classes
-   land on the same element — a `position` here would have equal specificity
-   and, coming later, would win and drop the device back into normal flow. */
-.device--tablet,
-.device--phone {
-  background: var(--text);
-  box-shadow: var(--shadow-mock);
+.app-preview__crumb {
+  margin-right: auto;
+  font-size: calc(13 * var(--u));
+  font-weight: 600;
 }
 
-.device--tablet {
-  padding: 14px 10px;
-  border-radius: 18px;
+.app-preview__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(6 * var(--u));
+  padding: calc(8 * var(--u)) calc(13 * var(--u));
+  border: 1px solid var(--control);
+  border-radius: calc(6 * var(--u));
+  background: var(--surface);
+  color: var(--text-soft);
+  font-size: calc(13 * var(--u));
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
 }
 
-.device--phone {
-  padding: 16px 7px;
-  border-radius: 22px;
+.app-preview__btn--primary {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--surface);
 }
 
-.device--tablet img { border-radius: 8px; }
-.device--phone img  { border-radius: 14px; }
-
-/* A camera dot and a speaker slot, the two marks that tell the two apart. */
-.device--tablet::before,
-.device--phone::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(255, 255, 255, .3);
+.app-preview__btn--ghost {
+  gap: calc(4 * var(--u));
+  padding: calc(5 * var(--u)) calc(10 * var(--u));
+  border-color: transparent;
+  background: transparent;
+  font-size: calc(12.5 * var(--u));
 }
 
-.device--tablet::before {
-  top: 5px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
+.app-preview__search {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  flex: 1;
+  min-width: 0;
+  max-width: calc(420 * var(--u));
 }
 
-.device--phone::before {
-  top: 7px;
-  width: 26%;
-  height: 3px;
-  border-radius: 2px;
+.app-preview__input {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: calc(6 * var(--u)) calc(10 * var(--u));
+  border: 1px solid var(--field);
+  border-radius: calc(6 * var(--u));
+  color: var(--text-dim);
+  font-size: calc(12.5 * var(--u));
+  line-height: 1.4;
+  white-space: nowrap;
 }
 
-/* 768px to 1023px: a portrait tablet, or a half-width laptop window. Three
-   frames in this much room put a 1440px capture into 537px and the phone into
-   106px, which is decoration rather than a screenshot. The tablet goes — its
-   capture is the one that reads most like the desktop — and the other two take
-   the space, which roughly halves the reduction on both. */
-@media (min-width: 768px) and (max-width: 1023px) {
-  .devices__tablet { display: none; }
-  .devices__desktop { width: 92%; }
-  /* The desktop sets the container's height, and a portrait phone gets tall
-     fast: past about 28% it is taller than the desktop frame and its top bezel
-     is clipped. */
-  .devices__phone { width: 27%; }
+.app-preview__toolbar-end {
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--u));
+  margin-left: auto;
 }
 
-/* Below 768px the stack would shrink all three past legibility. The phone
-   capture is the one whose content is already sized for a narrow screen, so
-   it is the one that survives. */
-@media (max-width: 767px) {
-  .devices { display: flex; justify-content: center; }
-  .devices__desktop,
-  .devices__tablet { display: none; }
-  /* relative, not static: the notch is an absolutely positioned pseudo-element
-     and needs this element to stay its containing block. */
-  .devices__phone {
-    position: relative;
-    inset: auto;
-    width: auto;
-    max-width: 300px;
-  }
+.app-preview__count {
+  font-family: var(--font-mono);
+  font-size: calc(11 * var(--u));
+  color: var(--text-dim);
 }
+
+.app-preview__segmented {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid var(--control);
+  border-radius: calc(6 * var(--u));
+}
+
+.app-preview__segmented > span {
+  padding: calc(6 * var(--u)) calc(10 * var(--u));
+  color: var(--text-soft);
+  font-size: calc(12 * var(--u));
+  font-weight: 500;
+  line-height: 1;
+}
+
+.app-preview__segmented > span + span { border-left: 1px solid var(--control); }
+
+.app-preview__segmented > .app-preview__pressed {
+  background: var(--brand-tint);
+  color: var(--brand);
+}
+
+.app-preview__table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.app-preview__table th {
+  padding: calc(8 * var(--u)) calc(14 * var(--u));
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-dim);
+  font: 500 calc(10 * var(--u))/1.4 var(--font-mono);
+  letter-spacing: .08em;
+  text-align: left;
+}
+
+.app-preview__table td {
+  overflow: hidden;
+  padding: calc(9 * var(--u)) calc(14 * var(--u));
+  border-bottom: 1px solid var(--border-faint);
+  color: var(--text-table);
+  font-size: calc(13 * var(--u));
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The checkbox column sets the row height: its hit area is 40px tall. */
+.app-preview__table .app-preview__select {
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+  padding: 0;
+}
+
+.app-preview__checkbox {
+  display: block;
+  width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
+  margin: auto;
+  border: 1px solid var(--control);
+  border-radius: calc(4 * var(--u));
+  background: var(--surface);
+}
+
+.app-preview__code { width: calc(120 * var(--u)); }
+
+.app-preview__table td.app-preview__code {
+  color: var(--brand);
+  font-family: var(--font-mono);
+  font-size: calc(12.5 * var(--u));
+}
+
+.app-preview__sci {
+  color: var(--brand);
+  font-family: var(--font-serif);
+  font-size: 1.02em;
+}
+
+.app-preview__table td.app-preview__text { color: var(--text-muted); }
+
+.app-preview__date { width: calc(120 * var(--u)); }
+
+.app-preview__table td.app-preview__date {
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: calc(12 * var(--u));
+  font-variant-numeric: tabular-nums;
+}
+
+.app-preview__table .app-preview__picker {
+  width: calc(36 * var(--u));
+  padding: 0;
+}
+
+.app-preview__picker svg { margin: auto; }
 
 /* Features ---------------------------------------------------- */
 

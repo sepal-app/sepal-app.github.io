@@ -62,25 +62,19 @@ home_og_description:
 home_og_image_alt:
   other: "The Sepal accessions list: a section rail beside a table of accession codes, taxa, provenance and dates received."
 
-# Landing page: hero and screenshots
+# Landing page: hero
 
-hero_eyebrow:
-  description: "Small lowercase label above the headline."
-  other: "plant collection management"
 hero_title:
-  description: "Main headline; also the title when the page is shared."
-  other: "Bring order to your plant collections"
+  description: "Main headline; also the title when the page is shared. The <em> sets its words in italic serif."
+  other: "Bring order to your <em>plant collections</em>"
 hero_lede:
   other: "Sepal is a plant collection manager for botanic gardens, arboreta, nurseries and personal collections. It isn't priced like enterprise software, and it's open source, so you can always take your records with you."
 hero_note:
   description: "Small lowercase note under the hero buttons."
   other: "credit card not required for signup · export your data any time"
-screen_desktop_alt:
-  other: "The Sepal accessions list in a desktop browser: a labelled section rail beside a table of accession codes, taxa, provenance and dates received."
-screen_tablet_alt:
-  other: "The same list on a tablet, narrower, with the provenance column dropped and the section rail behind a toggle."
-screen_phone_alt:
-  other: "The same list on a phone, collapsed to one entry per accession with the taxon and date stacked under the code."
+hero_preview_alt:
+  description: "Accessible description of the drawing of the app beside the headline."
+  other: "The Sepal accessions list: a sidebar of sections beside a table of accession codes, taxa, provenance and dates received."
 
 # Landing page: features
 

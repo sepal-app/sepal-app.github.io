@@ -146,18 +146,18 @@ footer_self_hosting:
 footer_tagline:
   hash: sha1-5046ebd5058ac3b6579b6b61c1bcfe5e318b1465
   other: Un gestor de colecciones de plantas para jardines, viveros y coleccionistas.
-hero_eyebrow:
-  hash: sha1-3c52774c42da231f5991030ff99d32811e568d3d
-  other: gestión de colecciones de plantas
 hero_lede:
   hash: sha1-59a5cef2544673762b935edbded40dc7dea8241f
   other: Sepal es un gestor de colecciones de plantas para jardines botánicos, arboretos, viveros y colecciones personales. No tiene precios de software empresarial y es de código abierto, de modo que siempre puede llevarse sus registros.
 hero_note:
   hash: sha1-2277697f818ac939265bd7f9964fcbdf82c6dc65
   other: no se requiere tarjeta de crédito para registrarse · exporte sus datos en cualquier momento
+hero_preview_alt:
+  hash: sha1-7667560d6b9ccfbde564f5613943618a47d10118
+  other: 'La lista de accesiones de Sepal: una barra lateral con secciones junto a una tabla de códigos de accesión, taxones, procedencia y fechas de recepción.'
 hero_title:
-  hash: sha1-d25fbe44f95463ad43bb7e346946d9bae7051387
-  other: Ponga orden en sus colecciones de plantas
+  hash: sha1-9a9a37673f597676346dbe0de0642b31e5520c45
+  other: Ponga orden en sus <em>colecciones de plantas</em>
 home_description:
   hash: sha1-19cfa406217a4e233722a2797ab3bf56187e5256
   other: Sepal es un gestor de colecciones de plantas para jardines botánicos, arboretos, viveros y colecciones privadas. Es de código abierto, asequible, y puede exportar sus registros en cualquier momento.
@@ -326,15 +326,6 @@ pricing_note:
 pricing_title:
   hash: sha1-6bb4194f5dc6fb7eb60fe625b9823cedaaa9fd48
   other: Planes para colecciones de todos los tamaños
-screen_desktop_alt:
-  hash: sha1-3a056c456b35e0ce1d4b4648e65ffeaef3f93b32
-  other: 'La lista de accesiones de Sepal en un navegador de escritorio: un panel lateral de secciones etiquetado junto a una tabla con códigos de accesión, taxones, procedencia y fechas de recepción.'
-screen_phone_alt:
-  hash: sha1-7ef7dba1f6e2bc58cbfc70f77a540ba98ba1128f
-  other: La misma lista en un teléfono, reducida a una entrada por accesión, con el taxón y la fecha apilados bajo el código.
-screen_tablet_alt:
-  hash: sha1-efccdef61944f82b8fe7c89aff85eedf2e078ab0
-  other: La misma lista en una tableta, más estrecha, con la columna de procedencia oculta y el panel de secciones detrás de un interruptor.
 skip_link:
   hash: sha1-be504f616fd1d37b2a0143949516a1f34b40e9cf
   other: Saltar al contenido principal

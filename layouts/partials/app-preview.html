@@ -1,0 +1,66 @@
+{{- /* The app's accessions list, drawn in HTML: the markup and sizes follow the
+app's page shell, list toolbar and table, with the section rail collapsed as
+it is by default. Rows are the first eight accessions of the demo garden by
+code. One image to assistive technology, so nothing inside is focusable. */ -}}
+{{- $sections := slice "history" "trees" "clipboard-list" "sprout" "bean" "map-pin" "eye" "tag" "image" "contact-round" -}}
+{{- $rows := slice
+    (slice "2009.0041" "Swietenia macrophylla" "Purchase" "")
+    (slice "2011.0007" "Ceiba pentandra" "Insufficient data" "")
+    (slice "2012.0015" "Attalea cohune" "Not wild" "")
+    (slice "2013.0022" "Bursera simaruba" "Not wild" "")
+    (slice "2014.0003" "Pimenta dioica" "Purchase" "")
+    (slice "2015.0019" "Zamia variegata" "Purchase" "Aug 11, 2015")
+    (slice "2016.0004" "Ceratozamia robusta" "Purchase" "Feb 2, 2016")
+    (slice "2016.0012" "Heliconia rostrata" "Purchase" "Mar 22, 2016") -}}
+<div class="app-preview" role="img" aria-label="{{ i18n "hero_preview_alt" }}">
+    <div class="app-preview__screen">
+        <div class="app-preview__rail">
+            {{- range $sections }}
+            <span class="app-preview__nav{{ if eq . "clipboard-list" }} app-preview__nav--current{{ end }}">{{ (resources.Get (printf "icons/lucide/%s.svg" .)).Content | safeHTML }}</span>
+            {{- end }}
+            <span class="app-preview__nav app-preview__nav--end">{{ (resources.Get "icons/lucide/settings.svg").Content | safeHTML }}</span>
+        </div>
+        <div class="app-preview__main">
+            <div class="app-preview__topbar">
+                <span class="app-preview__toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z"/><path d="M9 4v16"/><path d="M14 10l2 2l-2 2"/></svg></span>
+                <span class="app-preview__crumb">Accessions</span>
+                <span class="app-preview__btn app-preview__btn--primary">New accession</span>
+            </div>
+            <div class="app-preview__toolbar">
+                <span class="app-preview__search">
+                    <span class="app-preview__input">Search... (e.g., taxon:Quercus provenance:wild)</span>
+                    <span class="app-preview__btn app-preview__btn--ghost">{{ (resources.Get "icons/lucide/filter.svg").Content | safeHTML }}Filter</span>
+                </span>
+                <span class="app-preview__toolbar-end">
+                    <span class="app-preview__count">25 of 102</span>
+                    <span class="app-preview__segmented"><span class="app-preview__pressed">List</span><span>Map</span></span>
+                    <span class="app-preview__btn app-preview__btn--ghost">{{ (resources.Get "icons/lucide/download.svg").Content | safeHTML }}Export</span>
+                </span>
+            </div>
+            <table class="app-preview__table">
+                <thead>
+                    <tr>
+                        <th class="app-preview__select"><span class="app-preview__checkbox"></span></th>
+                        <th class="app-preview__code">Code</th>
+                        <th>Taxon</th>
+                        <th>Provenance</th>
+                        <th class="app-preview__date">Received</th>
+                        <th class="app-preview__picker"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{- range $rows }}
+                    <tr>
+                        <td class="app-preview__select"><span class="app-preview__checkbox"></span></td>
+                        <td class="app-preview__code">{{ index . 0 }}</td>
+                        <td><i class="app-preview__sci">{{ index . 1 }}</i></td>
+                        <td class="app-preview__text">{{ index . 2 }}</td>
+                        <td class="app-preview__date">{{ index . 3 }}</td>
+                        <td></td>
+                    </tr>
+                    {{- end }}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
