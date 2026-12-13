@@ -1,7 +1,7 @@
 ---
 title: Sepal Cloud
 date: 2026-09-19
-description:
+description: Sepal Cloud is a hosted version of Sepal. This post covers what it includes and what it costs.
 ---
 
 In the last post I mentioned that we would be offering a hosted version of

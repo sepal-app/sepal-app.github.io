@@ -1,7 +1,7 @@
 ---
 title: Introducing Sepal
 date: 2026-09-12
-description:
+description: Sepal grew out of Bauble, a plant records app I wrote for Belize Botanic Gardens in 2005. This post tells that story and explains what makes Sepal different.
 ---
 
 Hi there! Welcome to the first post of the Sepal blog. Sepal is a new-*ish* plant
