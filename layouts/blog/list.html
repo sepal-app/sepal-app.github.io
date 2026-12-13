@@ -3,14 +3,15 @@
      Its canonical URL is set in head.html, and there is no data-pagefind-body
      here, which keeps the duplicate out of the search index. */}}
 {{ $posts := .RegularPages.ByDate.Reverse }}
+{{ with (index $posts 0) }}
+{{ $kicker := "" }}
+{{ if not .Date.IsZero }}{{ $kicker = printf `<time datetime="%s">%s</time>` (.Date.Format "2006-01-02") (.Date.Format "2 January 2006") | safeHTML }}{{ end }}
+{{ $title := printf `<a href="%s">%s</a>` .RelPermalink (.Title | htmlEscape) | safeHTML }}
+{{ partial "title-band.html" (dict "section" "blog" "title" $title "lede" .Description "kicker" $kicker) }}
+{{ end }}
 <div class="prose-page">
     {{ with (index $posts 0) }}
     <article class="post post--featured">
-        <header class="post__header">
-            {{ if not .Date.IsZero }}<p class="post__kicker"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>{{ end }}
-            <h1><a href="{{ .RelPermalink }}">{{ .Title }}</a></h1>
-            {{ with .Description }}<p class="post__standfirst">{{ . }}</p>{{ end }}
-        </header>
         {{ .Content }}
     </article>
     {{ end }}

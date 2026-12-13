@@ -1,16 +1,17 @@
 {{ define "main" }}
-<div class="docs">
-    {{ partial "docs-nav.html" . }}
-    <article class="docs__body{{ if .Params.steps }} docs__body--steps{{ end }}" data-pagefind-body>
-        <h1>{{ .Title }}</h1>
-        {{ with .Description }}<p class="docs__lede">{{ . }}</p>{{ end }}
-        {{ .Content }}
-    </article>
-    {{ with .Fragments.Headings }}
-    <aside class="docs__toc">
-        <p class="docs__toc-title">On this page</p>
-        {{ $.TableOfContents }}
-    </aside>
-    {{ end }}
+<div data-pagefind-body>
+    {{ partial "title-band.html" (dict "section" "docs" "title" .Title "lede" .Description "kicker" .Params.group) }}
+    <div class="docs">
+        {{ partial "docs-nav.html" . }}
+        <article class="docs__body{{ if .Params.steps }} docs__body--steps{{ end }}">
+            {{ .Content }}
+        </article>
+        {{ with .Fragments.Headings }}
+        <aside class="docs__toc" data-pagefind-ignore>
+            <p class="docs__toc-title">On this page</p>
+            {{ $.TableOfContents }}
+        </aside>
+        {{ end }}
+    </div>
 </div>
 {{ end }}

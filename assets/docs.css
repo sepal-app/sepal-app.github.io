@@ -54,20 +54,12 @@
 
 .docs__body, .prose-page { min-width: 0; }
 
-.docs__body h1, .prose-page h1 {
+.prose-page h1 {
   margin: 0 0 10px;
   font-size: 40px;
   line-height: 1.08;
   letter-spacing: -.035em;
   font-weight: 700;
-}
-
-.docs__lede {
-  max-width: 62ch;
-  margin: 0 0 36px;
-  font-size: 20px;
-  line-height: 1.55;
-  color: var(--text-soft);
 }
 
 .docs__body h2, .prose-page h2 {
@@ -508,35 +500,6 @@
 }
 
 /* Blog post header and footer navigation ------------------------------------ */
-
-.post__header {
-  margin-bottom: 44px;
-  padding-bottom: 28px;
-  border-bottom: 1px solid var(--border-light);
-}
-
-.post__header h1 { margin: 0; }
-
-.post--featured h1 a { color: inherit; text-decoration: none; }
-.post--featured h1 a:hover { color: var(--brand); }
-
-.prose-page .post__kicker {
-  margin: 0 0 14px;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--brand);
-}
-
-.prose-page .post__standfirst {
-  max-width: 58ch;
-  margin: 18px 0 0;
-  font-family: var(--font-serif);
-  font-size: 21px;
-  line-height: 1.5;
-  color: var(--text-muted);
-}
 
 .post-nav {
   margin-top: 72px;

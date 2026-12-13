@@ -11,7 +11,7 @@
 {{/* A page whose group matches nothing above, or that carries no group at all,
      still has to appear. It goes last, under its own heading. */}}
 {{ $groups = $groups | append (dict "label" "More" "pages" (complement $placed $pages)) }}
-<nav class="docs-nav" aria-label="Documentation">
+<nav class="docs-nav" aria-label="Documentation" data-pagefind-ignore>
     <p class="docs-nav__title">Documentation</p>
     {{ range $groups }}
     {{ $label := .label }}

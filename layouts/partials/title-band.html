@@ -1,0 +1,9 @@
+{{/* A page's title, on its section's colour. Takes section (docs, demo, blog
+     or changelog), title, and optionally lede and kicker. A value passed
+     through safeHTML keeps its markup. A docs kicker is the page's group, so
+     it stays out of the search index. */}}
+<div class="title-band title-band--{{ .section }}">
+    {{ with .kicker }}<p class="title-band__kicker"{{ if eq $.section "docs" }} data-pagefind-ignore{{ end }}>{{ . }}</p>{{ end }}
+    <h1>{{ .title }}</h1>
+    {{ with .lede }}<p class="title-band__lede">{{ . }}</p>{{ end }}
+</div>

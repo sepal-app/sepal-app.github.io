@@ -1219,3 +1219,58 @@ a.strip__block--changelog:hover { color: var(--dark-text); }
   border-top: 1px solid var(--rule);
   color: var(--text-muted);
 }
+
+/* Title band. Opens a docs, demo, blog or changelog page in the colour of its
+   section. The bottom border keeps the band's edge when forced colours
+   replace the fill. */
+
+.title-band {
+  padding: 40px var(--page-inline) 32px;
+  background: var(--tint);
+  color: var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+}
+
+/* Demo, blog and changelog pages hold one 720px column, so their band text
+   lines up with it. */
+.title-band--demo,
+.title-band--blog,
+.title-band--changelog {
+  padding-inline: max(var(--gutter), calc((100% - 720px) / 2 + var(--gutter)));
+}
+
+.title-band--demo { background: var(--chartreuse); }
+.title-band--blog { background: var(--marigold); }
+
+.title-band--changelog {
+  background: var(--dark-bg);
+  color: var(--dark-text);
+}
+
+.title-band--changelog :focus-visible { outline-color: var(--chartreuse); }
+
+.title-band h1 {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 42px);
+  line-height: 1.05;
+  letter-spacing: -.03em;
+  font-weight: 700;
+}
+
+.title-band a { color: inherit; }
+.title-band h1 a { text-decoration: none; }
+
+.title-band__kicker {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.title-band__lede {
+  max-width: 60ch;
+  margin: 6px 0 0;
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.title-band--changelog .title-band__lede { color: var(--dark-text-muted); }

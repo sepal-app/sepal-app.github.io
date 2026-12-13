@@ -1,11 +1,11 @@
 {{ define "main" }}
-<article class="prose-page post" data-pagefind-body>
-    <header class="post__header">
-        {{ if not .Date.IsZero }}<p class="post__kicker"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>{{ end }}
-        <h1>{{ .Title }}</h1>
-        {{ with .Description }}<p class="post__standfirst">{{ . }}</p>{{ end }}
-    </header>
-    {{ .Content }}
-    {{ partial "post-nav.html" . }}
-</article>
+<div data-pagefind-body>
+    {{ $kicker := "" }}
+    {{ if not .Date.IsZero }}{{ $kicker = printf `<time datetime="%s">%s</time>` (.Date.Format "2006-01-02") (.Date.Format "2 January 2006") | safeHTML }}{{ end }}
+    {{ partial "title-band.html" (dict "section" "blog" "title" .Title "lede" .Description "kicker" $kicker) }}
+    <article class="prose-page post">
+        {{ .Content }}
+        {{ partial "post-nav.html" . }}
+    </article>
+</div>
 {{ end }}
