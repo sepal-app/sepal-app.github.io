@@ -309,15 +309,6 @@ a:hover:not(.btn) { color: var(--brand-hover); }
   justify-content: flex-end;
 }
 
-/* On a narrow screen the nav's items join the header's own row, so the
-   links sit beside the brand and the header wraps to two rows, not three. */
-@media (max-width: 900px) {
-  .site-header { justify-content: flex-end; gap: 8px 12px; }
-  .site-header .brand { margin-right: auto; }
-  .site-nav { display: contents; font-size: 15px; }
-  .site-nav .btn--sm { padding: 6px 12px; font-size: 15px; }
-}
-
 .site-nav a:not(.btn) { color: var(--ink); }
 
 .site-nav > a:not(.btn, .site-nav__icon):hover { text-decoration: underline; }
@@ -406,6 +397,19 @@ a:hover:not(.btn) { color: var(--brand-hover); }
 .lang-menu__check svg {
   width: 16px;
   height: 16px;
+}
+
+/* Below 800px the brand floats and the nav's items run as inline content
+   around it, so the first line of links sits beside the brand and the header
+   wraps to two rows rather than three. The nav stays a box, so it keeps its
+   navigation landmark. */
+@media (max-width: 800px) {
+  .site-header { display: flow-root; }
+  .brand { float: left; height: 44px; }
+  .site-nav { display: block; font-size: 15px; text-align: right; }
+  .site-nav > :not(script) { display: inline-block; margin: 4px 0 4px 10px; vertical-align: middle; }
+  .site-nav > .site-nav__icon { display: inline-grid; }
+  .site-nav .btn--sm { padding: 6px 12px; font-size: 15px; }
 }
 
 /* Language banner --------------------------------------------- */

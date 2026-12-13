@@ -1,17 +1,18 @@
 {{- /* The app's accessions list, drawn in HTML: the markup and sizes follow the
 app's page shell, list toolbar and table, with the section rail collapsed as
 it is by default. Rows are the first eight accessions of the demo garden by
-code. One image to assistive technology, so nothing inside is focusable. */ -}}
+code that have a received date. One image to assistive technology, so nothing
+inside is focusable. */ -}}
 {{- $sections := slice "history" "trees" "clipboard-list" "sprout" "bean" "map-pin" "eye" "tag" "image" "contact-round" -}}
 {{- $rows := slice
-    (slice "2009.0041" "Swietenia macrophylla" "Purchase" "")
-    (slice "2011.0007" "Ceiba pentandra" "Insufficient data" "")
-    (slice "2012.0015" "Attalea cohune" "Not wild" "")
-    (slice "2013.0022" "Bursera simaruba" "Not wild" "")
-    (slice "2014.0003" "Pimenta dioica" "Purchase" "")
     (slice "2015.0019" "Zamia variegata" "Purchase" "Aug 11, 2015")
     (slice "2016.0004" "Ceratozamia robusta" "Purchase" "Feb 2, 2016")
-    (slice "2016.0012" "Heliconia rostrata" "Purchase" "Mar 22, 2016") -}}
+    (slice "2016.0012" "Heliconia rostrata" "Purchase" "Mar 22, 2016")
+    (slice "2016.0030" "Theobroma cacao" "Cultivated" "Oct 5, 2016")
+    (slice "2017.0008" "Brassavola nodosa" "Cultivated" "Nov 18, 2017")
+    (slice "2017.0009" "Myrmecophila tibicinis" "Cultivated" "Nov 18, 2017")
+    (slice "2017.0010" "Prosthechea cochleata" "Cultivated" "Nov 18, 2017")
+    (slice "2017.0012" "Encyclia cordigera" "Cultivated" "Nov 18, 2017") -}}
 <div class="app-preview" role="img" aria-label="{{ i18n "hero_preview_alt" }}">
     <div class="app-preview__screen">
         <div class="app-preview__rail">
