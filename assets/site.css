@@ -409,7 +409,20 @@ a:hover:not(.btn) { color: var(--brand-hover); }
   .site-nav { display: block; font-size: 15px; text-align: right; }
   .site-nav > :not(script) { display: inline-block; margin: 4px 0 4px 10px; vertical-align: middle; }
   .site-nav > .site-nav__icon { display: inline-grid; }
+  .site-nav > a:not(.btn, .site-nav__icon) { line-height: 36px; }
   .site-nav .btn--sm { padding: 6px 12px; font-size: 15px; }
+}
+
+/* Tighter still on a phone, so the Spanish links fit beside the brand. The
+   icons keep a 32px target, past the 24px WCAG 2.5.8 asks for, and the brand
+   shrinks to the shorter first line so the second line clears it. */
+@media (max-width: 420px) {
+  .brand { height: 40px; }
+  .site-nav > :not(script) { margin-left: 5px; }
+  .site-nav > .site-nav__icon,
+  .site-nav .lang-menu__button { width: 32px; height: 32px; }
+  .site-nav > a:not(.btn, .site-nav__icon) { line-height: 32px; }
+  .site-nav .btn--sm { padding: 6px 8px; }
 }
 
 /* Language banner --------------------------------------------- */
