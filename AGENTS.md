@@ -68,8 +68,8 @@ directly, because `i18n` only returns strings in the language being rendered.
 
 `assets/site.css` holds the tokens in its `:root` block. The source of truth is
 `bases/app/src/sepal/app/css/tokens.css` in the `sepal-app/sepal` repo, where
-the values are checked against WCAG AA by a test. Sync is by hand. When you
-change a colour here, change it there first.
+a test checks the values against WCAG AAA: 7:1 for text and 3:1 for control
+edges. Sync is by hand. When you change a colour here, change it there first.
 
 Do not add a CSS build step. There is no Node in this repo and no reason for one.
 
