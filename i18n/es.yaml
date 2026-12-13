@@ -48,8 +48,8 @@ demo_title:
   hash: sha1-7372f77bb9416610697a3449edbbb74fbfe4823a
   other: Probar el jardín de demostración
 donation_detail:
-  hash: sha1-663619c820e66c0f3cff58d8129ff44a86a9505a
-  other: Una parte de cada suscripción respalda la conservación de colecciones vivas y la labor educativa en Belice.
+  hash: sha1-7c4b7e18d634e0c44877fadd9c16982205d70f2b
+  other: La donación apoya su labor de conservación y educación con colecciones vivas en Belice.
 donation_headline:
   hash: sha1-2231698c0700ad13087f88e850c0a58a07806578
   other: El 10 % de todos los beneficios se dona a Belize Botanic Gardens.
@@ -60,14 +60,14 @@ faq_compare_question:
   hash: sha1-09256bf95045f5596139af613682a0749db55cbb
   other: ¿Cómo se compara Sepal con otros sistemas de gestión de colecciones de plantas?
 faq_import_answer:
-  hash: sha1-e68168b361e6a7ac33908a0693ae66627e8efd8a
-  other: Sí. Se admite la importación de hojas de cálculo, y le ayudaremos a asignar las columnas de otro sistema.
+  hash: sha1-b1de651338d2864125c6bfc302ff9eedac702e33
+  other: Sí. Puede importar hojas de cálculo, y le ayudaremos a asignar las columnas de otro sistema.
 faq_import_question:
   hash: sha1-de8e5fbacdf01f966960498625ef9b3386472d4d
   other: ¿Puedo importar registros existentes?
 faq_leave_answer:
-  hash: sha1-252d1b33c3aeb5055b71993b737660e035751a2c
-  other: Exporte todo y ejecute la aplicación de código abierto en su propia infraestructura.
+  hash: sha1-d4e513f66bc5efcf1b56e6eaa8d630c057e9df26
+  other: Exporte todo y ejecute Sepal en su propio servidor.
 faq_leave_question:
   hash: sha1-4742fa6830c304505ed2429ff7a06aa21ad5efe3
   other: ¿Qué pasa si dejo de usar el servicio alojado?
@@ -93,8 +93,8 @@ feature_import_title:
   hash: sha1-fe6115e1df7710369a2bf5872f6a47e821dc1c73
   other: Importación y exportación
 feature_media_text:
-  hash: sha1-dc7492db0b6f7c40ed16516158b5032038631e4c
-  other: Fotos, escaneos y documentos adjuntos a los registros a los que pertenecen.
+  hash: sha1-c643e79be148413e0cf46774f95fae55a4a7cb88
+  other: Adjunte fotos, escaneos y documentos a los registros a los que pertenecen.
 feature_media_title:
   hash: sha1-b9c58450babf0922636cd5ddc28742e418d3ae5d
   other: Biblioteca multimedia
@@ -117,8 +117,8 @@ feature_search_title:
   hash: sha1-245bf869a2557b1fa585e57aa7912e2f25f33cd5
   other: Búsqueda rápida
 features_lede:
-  hash: sha1-1b07de94b108974ddca2be7f1ca13d32e489a8f0
-  other: Taxón, accesión, planta y ubicación como registros independientes, relacionados de la forma en que un curador espera.
+  hash: sha1-ac7b5d1ff79270f376d99dd259815f09a1d54b7d
+  other: Sepal mantiene los taxones, las accesiones, las plantas y las ubicaciones como registros independientes y los vincula entre sí.
 features_title:
   hash: sha1-0548ddaaf4dda0a1015f4b404b4aaf9b5db83e97
   other: Diseñado para colecciones grandes y pequeñas.
@@ -150,8 +150,8 @@ hero_eyebrow:
   hash: sha1-3c52774c42da231f5991030ff99d32811e568d3d
   other: gestión de colecciones de plantas
 hero_lede:
-  hash: sha1-ef1734bda9b8d6b68407df70cc9f9634d05011a1
-  other: Sepal es un gestor de colecciones de plantas para jardines botánicos, arboretos, viveros y colecciones personales. Completo donde importa, sin precios empresariales y de código abierto para que sus registros nunca queden bloqueados.
+  hash: sha1-59a5cef2544673762b935edbded40dc7dea8241f
+  other: Sepal es un gestor de colecciones de plantas para jardines botánicos, arboretos, viveros y colecciones personales. No tiene precios de software empresarial y es de código abierto, de modo que siempre puede llevarse sus registros.
 hero_note:
   hash: sha1-2277697f818ac939265bd7f9964fcbdf82c6dc65
   other: no se requiere tarjeta de crédito para registrarse · exporte sus datos en cualquier momento
@@ -159,8 +159,8 @@ hero_title:
   hash: sha1-d25fbe44f95463ad43bb7e346946d9bae7051387
   other: Ponga orden en sus colecciones de plantas
 home_description:
-  hash: sha1-75d50dc8e4610fa36b3fef0ccc9faff05ab5e0c3
-  other: Sepal es un gestor de colecciones de plantas para jardines botánicos, arboretos, viveros y colecciones privadas. Código abierto, asequible, sin dependencia de un proveedor.
+  hash: sha1-19cfa406217a4e233722a2797ab3bf56187e5256
+  other: Sepal es un gestor de colecciones de plantas para jardines botánicos, arboretos, viveros y colecciones privadas. Es de código abierto, asequible, y puede exportar sus registros en cualquier momento.
 home_og_description:
   hash: sha1-8d8b04b3ec28a938cfd36fe4188f4acb634ea0a0
   other: Un gestor de colecciones de plantas para jardines botánicos, arboretos, viveros y colecciones personales. Código abierto, para que sus registros nunca queden bloqueados.
@@ -234,8 +234,8 @@ open_develop_title:
   hash: sha1-5ef02b5c509bfeaa27053fbf4e2ef5b095efbf33
   other: Desarrollado en abierto
 open_export_text:
-  hash: sha1-9567036012dba6ede9ea58eeb2231ecc57a2a0c1
-  other: Toda su colección en formatos de hoja de cálculo estándar, cuando quiera, no mediante una solicitud de soporte.
+  hash: sha1-9c9e34ea338c05c2c145c24e29662e2609ba217f
+  other: Descargue toda su colección como hojas de cálculo en cualquier momento, sin pedírnoslo.
 open_export_title:
   hash: sha1-5dbea20c8653cb63e8149368478f6daa5146170b
   other: Exportar todo, en cualquier momento
@@ -246,20 +246,20 @@ open_github:
   hash: sha1-7b1ee67c22c414dbe4ad596d5f0c867db1942232
   other: sepal-app/sepal en GitHub
 open_lede:
-  hash: sha1-f606eefbfe2e8594ed91c0ca0b00d8749d64e646
-  other: Sepal se desarrolla de forma abierta. Puede leer el código, ejecutarlo usted mismo y exportar todo lo que ha introducido. Nada de su colección depende de que sigamos en funcionamiento.
+  hash: sha1-0dae473a0629747cf8ef522c2e8010951caca7df
+  other: Sepal se desarrolla de forma abierta. Puede leer el código, ejecutarlo en su propio equipo y exportar todo lo que ha ingresado. Su colección no depende de que sigamos en funcionamiento.
 open_selfhost_text:
-  hash: sha1-42b51e4ae4bffe9a29387d0331d5fb7d5b2672a4
-  other: La aplicación se puede instalar gratis en otro lugar, así que dejar el servicio alojado no significa dejar Sepal.
+  hash: sha1-c832d00fbe298aa89f5db3d88ad42b635522f544
+  other: Sepal se puede instalar gratis en su propio servidor, de modo que puede dejar de usar nuestro alojamiento y seguir usando Sepal.
 open_selfhost_title:
   hash: sha1-930fc1748a1b46614c01d247d9a14f8cfcf74c8d
   other: Seguir ejecutándolo usted mismo
 open_title:
-  hash: sha1-6e6d2a10a34032febe2ddc08020989bd025054ee
-  other: Sus registros sobreviven a cualquier software.
+  hash: sha1-359633c1b20cc3e879d65e8ba946be23f590f9ae
+  other: Siempre puede llevarse sus registros.
 plan_badge:
-  hash: sha1-4bd39a19acecef39d42dc0eca1d15c8e41fc9ef9
-  other: MÁS POPULAR
+  hash: sha1-d7aa5ba7602a675d254c5b42efbf1dc72ff50848
+  other: Más común
 plan_garden_accessions:
   hash: sha1-1eda361ed3490f6ee4eca4fea90cd1a155cd42b5
   other: 3.000 accesiones
@@ -303,7 +303,7 @@ plan_personal_blurb:
   hash: sha1-c2c3ec8e4a9541f70cfe77047b5008ca0a1c9ef1
   other: Pequeñas colecciones privadas, públicas o personales
 plan_personal_cta:
-  hash: sha1-b81005056a9dc679bc12012ca248008b2e52fe48
+  hash: sha1-21ec91c8e4b35528712ab428699f2bd1427bf996
   other: Elegir Personal
 plan_personal_name:
   hash: sha1-40f07323796692b042288d1472a4fbaa735ffec7
@@ -318,11 +318,11 @@ price_per_year:
   hash: sha1-d20d79ed2224b75ef1f7cb6e50cb6cc4744a0737
   other: / año
 pricing_lede:
-  hash: sha1-36a9dd493a2f74f1b6d93f623d47a2b704416339
-  other: Regístrese hoy, no se necesita tarjeta de crédito.
+  hash: sha1-b60565fd40c1e0cee8b7e532e53e8ad5676237ec
+  other: Regístrese hoy. No se necesita tarjeta de crédito.
 pricing_note:
-  hash: sha1-60c4e229fc81eae234da4d7fe3f6796e5e9d9f55
-  other: Instancias más grandes, límites más altos o soporte para instalación propia — <a href="mailto:support@sepal.app" data-goatcounter-click="pricing-contact">póngase en contacto</a>.
+  hash: sha1-8aa2ffb5a0ee2478bc320210212e81002d90a90c
+  other: Para instancias más grandes, límites más altos o ayuda con la instalación propia, <a href="mailto:support@sepal.app" data-goatcounter-click="pricing-contact">póngase en contacto</a>.
 pricing_title:
   hash: sha1-6bb4194f5dc6fb7eb60fe625b9823cedaaa9fd48
   other: Planes para colecciones de todos los tamaños
@@ -338,3 +338,18 @@ screen_tablet_alt:
 skip_link:
   hash: sha1-be504f616fd1d37b2a0143949516a1f34b40e9cf
   other: Saltar al contenido principal
+strip_blog_text:
+  hash: sha1-56a41ebc50056b4e0adc520d2a4ac4c3231d629e
+  other: Notas sobre la creación de Sepal y la gestión de colecciones de plantas.
+strip_changelog_text:
+  hash: sha1-39febd834c78b02a4248f8c92dc22cb18c3769f7
+  other: Qué se publicó y cuándo.
+strip_demo_text:
+  hash: sha1-eb07a61cd94f20741e59832df2f65089d198b041
+  other: Un jardín completo en Sepal para explorar antes de crear una cuenta.
+strip_docs_text:
+  hash: sha1-fd4596a0bfa7318d50cacc6ff5297cbe79ff9145
+  other: Cómo usar Sepal y cómo instalarlo en su propio servidor.
+strip_docs_title:
+  hash: sha1-9e9cf3221a30246219863f1d2366e36cb580debc
+  other: Documentación
